@@ -1,4 +1,6 @@
 import gameService from "../services/gameService.js"
+//importando o ObjectId
+import { ObjectId } from 'mongodb'
 
 //Função para tratar a requisição LISTAR os jogos
 const getAllGames = async (req,res) => {
@@ -26,4 +28,22 @@ const createGame = async(req,res) =>{
         res.status(500).json({error: "Erro interno do servidor. Não foi possível cadastrar o jogo."})
     }
 }
-export default {getAllGames,createGame}
+//FUNÇÃO PARA DELETAR UM JOGO
+const deleteGame = async(req,res) => {
+    try{
+        //COLETANDO A ID
+        const id = req.params.id
+        //VALIDAÇÃO DO ID
+        if(ObjectId.isValid(id)){
+            await gameService.Delete(id)
+            res.status(204).json({ message: 'O jogo foi excluído com sucesso!' })
+            // Cod. 204 (NO CONTENT)
+        }else{
+            res.status(400).json({error: 'Ocorreu um erro na validação da ID.'})
+        }
+    }catch(error){
+        console.log(error)
+        res.status(500).json({error: 'Erro interno do servidor.'})
+    }
+}
+export default {getAllGames,createGame, deleteGame }
