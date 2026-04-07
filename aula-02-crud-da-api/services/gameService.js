@@ -26,18 +26,45 @@ class gameService {
                 price
             })
             //Gravando no banco
-            newGame.save() //.save() método mongoose para cadastrar no bd
+            await newGame.save() //.save() método mongoose para cadastrar no bd
         } catch(error){
             console.log(error)
         }
     }
-    //MÉTODO PARA EXCLUIR UM JOGO
+    //Método para excluir um jogo
     async Delete(id){
         try{
-            //excluindo o jogog pela ID
+            //excluindo o jogo pela id
             await Game.findByIdAndDelete(id)
-            console.log(`Game com a id: ${id} foi deletado.`)
+            console.log(`Game com a id ${id} foi deletado.`)
         } catch(error){
+            console.log(error)
+        }
+    }
+    //método para alterar um jogo
+    async Update(id,title,platform,year,price){
+        try{
+            const updatedGame = await Game.findByIdAndUpdate(id, {
+                title,
+                platform,
+                year,
+                price
+            },
+            {new:true}
+        )
+            console.log(`O jogo com a id ${id} foi alterado`)
+            return updatedGame
+        } catch(error){
+            console.log(error)
+        }
+    }
+
+    //Método para listar um jogo único
+    async getOne(id){
+        try{
+            const game = await Game.findOne({_id: id})
+            return game
+        } catch (error){
             console.log(error)
         }
     }
