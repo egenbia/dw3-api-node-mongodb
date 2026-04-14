@@ -1,14 +1,16 @@
-// Importar o express
-import express from 'express';
-// Carregar o express.Router()
-const userRoutes = express.Router();
+// Importando o express
+import express from 'express'
 // Importar o controller de usuários
-import userController from '../controllers/userController.js';
+import userController from '../controllers/userController.js'
+
+// Carregar o express.Router()
+const userRoutes = express.Router()
+
 
 // Endpoint para CADASTRAR um usuário
 userRoutes.post("/user", userController.createUser)
 
-// Endpoint para LOGAR um usuário
-userRoutes.post("/auth", userController.loginUser)
+// endpoint para logar
+userRoutes.post('/auth', userController.loginUser)
 
-export default userRoutes;
+export default userRoutes

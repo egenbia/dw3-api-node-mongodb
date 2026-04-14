@@ -1,74 +1,74 @@
-//Importando o model
-import Game from "../models/Games.js"
+// Importando o Model
+import Game from "../models/Games.js";
 
 class gameService {
-    //método (serviço) para buscar todos os registros no banco
-    //funções assincronas são não bloqueantes. então elas não bloqueiam o código para buscar algo
-    async getAll(){ //getall pq é a função para buscar todos os jogos
-        //try - trata o sucesso
-        try{
-            //.find - metodo do mongoose para buscar registros no banco
-            const games = await Game.find();
-            return games;
-        } catch (error){ //catch trata as falhas
-            console.log(error);
-        }
-    }
+  // Meteodo (serviço) para buscar todos os registros no banco
+  // funções asincronas são não bloqueantes
+  async getAll() {
+    // Try trata o sucesso
+    try {
+      // .find -> é um metodo do mongoose para buscar registros no banco
+      const games = await Game.find();
+      return games;
 
-    //Método para cadastrat um game
-    async Create(title, platform, year, price){
-        try{
-            const newGame = new Game({
-                //desestruturação. não há necessidade de repetir os campos
-                title,
-                platform,
-                year,
-                price
-            })
-            //Gravando no banco
-            await newGame.save() //.save() método mongoose para cadastrar no bd
-        } catch(error){
-            console.log(error)
-        }
+      // catch trata a falha
+    } catch (error) {
+      console.log(error);
     }
-    //Método para excluir um jogo
-    async Delete(id){
-        try{
-            //excluindo o jogo pela id
-            await Game.findByIdAndDelete(id)
-            console.log(`Game com a id ${id} foi deletado.`)
-        } catch(error){
-            console.log(error)
-        }
+  }
+  // Metodo para cadastrar um Game
+  async Create(title, platform, year, price) {
+    try {
+      const newGame = new Game({
+        // Desestruturação (title : title)
+        title,
+        platform,
+        year,
+        price,
+      });
+      // Gravando no banco
+      await newGame.save(); // .save() metodo do moongose para cadastrar no BD
+    } catch (error) {
+      console.log(error);
     }
-    //método para alterar um jogo
-    async Update(id,title,platform,year,price){
-        try{
-            const updatedGame = await Game.findByIdAndUpdate(id, {
-                title,
-                platform,
-                year,
-                price
-            },
-            {new:true}
-        )
-            console.log(`O jogo com a id ${id} foi alterado`)
-            return updatedGame
-        } catch(error){
-            console.log(error)
-        }
+  }
+  // MÉTODO PARA EXCLUIR UM JOGO
+  async Delete(id) {
+    try {
+      // Excluindo o jogo pela ID
+      await Game.findByIdAndDelete(id);
+      console.log(`Game com a id: ${id} foi deletado.`);
+    } catch (error) {
+      console.log(error);
     }
+  }
+  // MÉTODO PARA ALTERAR UM JOGO
+  async Update(id, title, platform, year, price) {
+    try {
+      const updatedGame = await Game.findByIdAndUpdate(id, {
+        title,
+        platform,
+        year,
+        price
+      },
+      { new : true }
+    );
+      console.log(`O jogo com a ID ${id} foi alterado.`);
+      return updatedGame
+    } catch (error) {
+      console.log(error);
+    }
+  }
 
-    //Método para listar um jogo único
-    async getOne(id){
-        try{
-            const game = await Game.findOne({_id: id})
-            return game
-        } catch (error){
-            console.log(error)
-        }
+  // METODO PARA LISTAR UM JOGO UNICO
+  async getOne(id){
+    try{
+      const game = await Game.findOne({ _id : id })
+      return game
+    } catch (error) {
+      console.log(error)
     }
+  }
 }
-
-//exportando a classe
+// Exportando a classe
 export default new gameService();

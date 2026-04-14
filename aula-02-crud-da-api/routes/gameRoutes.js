@@ -1,20 +1,22 @@
-import express from 'express';
+import express from "express";
 import gameController from "../controllers/gameController.js";
 const gameRoutes = express.Router();
 
-//endpoint para listar todos os games
-gameRoutes.get('/games',gameController.getAllGames)
+// Na camada de routes é armazenado os ENDPOINTS (URLs) da API
 
-//endpoint para cadastrar um game
-gameRoutes.post("/games", gameController.createGame)
+// Endpoint para listar todos os games
+gameRoutes.get("/games", gameController.getAllGames);
 
-//endpoint para excluir um game
-gameRoutes.delete("/games/:id", gameController.deleteGame)
+// Endpoint para cadastrar um game
+gameRoutes.post("/games", gameController.CreateGame);
 
-//endpoint para alterar um game
-gameRoutes.put("/games/:id", gameController.UpdateGame)
+// Endpoint para excluir um game
+gameRoutes.delete("/games/:id", gameController.deleteGame);
 
-//endpoint para listar um jogo único
+// Endpoint para alterar um game
+gameRoutes.put("/games/:id", gameController.updateGame);
+
+// Endpoint para listar um game unico
 gameRoutes.get("/games/:id", gameController.getOneGame)
 
 export default gameRoutes;
